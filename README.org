@@ -1,0 +1,45 @@
+* Gematria Reverse Lookup
+
+A Python script to perform reverse Gematria lookups. It finds dictionary words that sum to a specific target value using various Gematria ciphers. If no words are found, or if requested, it generates "word-like" letter combinations that match the target value.
+
+** Features
+- Supports multiple Gematria ciphers: Simple, English, Jewish
+- Searches system dictionary (/usr/share/dict/words) for matches
+- Generates phonetically plausible letter combinations when no words are found
+- Configurable output
+
+** Usage
+
+#+BEGIN_SRC bash
+./gematria.py [options] target
+#+END_SRC
+
+** Options
+
+- ~target~ :: The target number to find matches for (Required).
+- ~--cipher~ :: The gematria cipher to use. Choices: ~simple~ (default), ~english~, ~jewish~.
+- ~--all~ :: Force output of letter combinations even if dictionary words are found.
+- ~-h, --help~ :: Show help message and exit.
+
+** Ciphers
+
+- *Simple*: A=1, B=2, ..., Z=26
+- *English*: Simple * 6 (A=6, B=12, ..., Z=156)
+- *Jewish*: Approximate Latin/Hebrew mapping (A-I=1-9, K-L=10-20, ... V=700, W=900)
+
+** Examples
+
+Find words for 100 using Simple cipher:
+#+BEGIN_SRC bash
+./gematria.py 100
+#+END_SRC
+
+Find words for 600 using Jewish cipher:
+#+BEGIN_SRC bash
+./gematria.py 600 --cipher jewish
+#+END_SRC
+
+Find matches for 50 and force combination generation:
+#+BEGIN_SRC bash
+./gematria.py 50 --all
+#+END_SRC
